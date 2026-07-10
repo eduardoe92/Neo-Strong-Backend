@@ -3,6 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 
 // Importación de Rutas
+const adminRoutes = require('./routes/adminRoutes');
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const orderRoutes = require('./routes/orderRoutes');
@@ -16,6 +17,7 @@ app.use(cors());
 app.use(express.json());
 
 // Declaración de Endpoints Globales
+app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
