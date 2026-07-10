@@ -102,4 +102,8 @@ const authController = {
     }
 };
 
-module.exports = authController;
+module.exports = {
+    register: authController.register,
+    login: authController.login,
+    getProfile: authController.getProfile
+};
