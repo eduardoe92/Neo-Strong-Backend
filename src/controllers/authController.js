@@ -60,7 +60,7 @@ const authController = {
             const token = jwt.sign(
                 { id: user.id, role: user.role },
                 process.env.JWT_SECRET,
-                { expiresIn: '24h' } // Expira en un día
+                { expiresIn: '24h' }
             );
 
             res.json({
@@ -77,6 +77,27 @@ const authController = {
         } catch (error) {
             console.error('Error en el login:', error);
             res.status(500).json({ message: 'Error interno del servidor al iniciar sesión.' });
+        }
+    },
+    getProfile: async (req, res) => {
+        try {
+            const userId = req.user.id; 
+
+            const user = await UserModel.findById(userId);
+            
+            if (!user) {
+                return res.status(404).json({ message: 'Usuario no encontrado.' });
+            }
+
+            res.json({
+                id: user.id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            });
+        } catch (error) {
+            console.error('Error al obtener perfil:', error);
+            res.status(500).json({ message: 'Error interno del servidor.' });
         }
     }
 };
