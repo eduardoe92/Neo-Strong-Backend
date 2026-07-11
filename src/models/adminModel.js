@@ -16,7 +16,7 @@ const AdminModel = {
     `;
 
     const lowStockQuery = `
-      SELECT id, nombre, stock, precio 
+      SELECT id, name, stock, price 
       FROM products 
       WHERE stock <= 5 
       ORDER BY stock ASC;
@@ -70,34 +70,36 @@ const AdminModel = {
   },
 
   updateProduct: async (productId, data) => {
-    const { name, price, category, brand, quantity, stock, image_url, description } = data;
+    const { name, price, category, brand, presentation, stock, image_url, description } = data;
+
     const query = `
       UPDATE products 
-      SET nombre = $1, 
-          precio = $2, 
-          categoria = $3, 
-          marca = $4, 
-          cantidad = $5, 
+      SET name = $1, 
+          price = $2, 
+          category = $3, 
+          brand = $4, 
+          presentation = $5, 
           stock = $6, 
           image_url = $7, 
-          descripcion = $8 
+          description = $8 
       WHERE id = $9 
       RETURNING *;
     `;
 
-    const values = [name, price, category, brand, quantity, stock, image_url, description, productId];
+    const values = [name, price, category, brand, presentation, stock, image_url, description, productId];
     const { rows } = await db.query(query, values);
     return rows[0];
   },
 
   createProduct: async (data) => {
-    const { name, price, category, brand, quantity, stock, image_url, description } = data;
+    const { name, price, category, brand, presentation, stock, image_url, description } = data;
+
     const query = `
-      INSERT INTO products (nombre, precio, categoria, marca, cantidad, stock, image_url, descripcion, active)
+      INSERT INTO products (name, price, category, brand, presentation, stock, image_url, description, active)
       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, true)
       RETURNING *;
     `;
-    const values = [name, price, category, brand, quantity, stock, image_url, description];
+    const values = [name, price, category, brand, presentation, stock, image_url, description];
     const { rows } = await db.query(query, values);
     return rows[0];
   },

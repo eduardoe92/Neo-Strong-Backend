@@ -82,11 +82,15 @@ const adminController = {
 
   createProduct: async (req, res) => {
     try {
+      const { name, price, stock, category, brand, presentation, image_url, description } = req.body;
+      if (!name || !price) {
+        return res.status(400).json({ message: "Faltan campos obligatorios" });
+      }
       const newProduct = await AdminModel.createProduct(req.body);
-      res.status(201).json({ message: 'Producto creado con éxito.', product: newProduct });
+      res.status(201).json(newProduct);
     } catch (error) {
-      console.error('Error al crear producto:', error);
-      res.status(500).json({ message: 'Error al crear el producto.' });
+      console.error("ERROR DETALLADO:", error);
+      res.status(500).json({ message: "Error al crear el producto." });
     }
   },
 
