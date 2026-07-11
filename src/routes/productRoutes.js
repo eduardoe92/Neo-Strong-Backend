@@ -9,5 +9,6 @@ router.get('/:id', productController.getProductById);
 router.post('/', verifyToken, isAdmin, productController.createProduct);
 router.put('/:id', verifyToken, isAdmin, productController.updateProduct);
 router.delete('/:id', verifyToken, isAdmin, productController.deleteProduct);
+router.put('/:id/status', verifyToken, isAdmin, productController.updateProductStatus);
 
 module.exports = router;
