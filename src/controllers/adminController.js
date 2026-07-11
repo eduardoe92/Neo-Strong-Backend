@@ -59,6 +59,27 @@ const adminController = {
     }
   },
 
+  updateProduct: async (req, res) => {
+    try {
+      const { productId } = req.params;
+      const updateData = req.body;
+
+      const updatedProduct = await AdminModel.updateProduct(productId, updateData);
+
+      if (!updatedProduct) {
+        return res.status(404).json({ message: 'Producto no encontrado.' });
+      }
+
+      res.json({
+        message: 'Producto actualizado con éxito.',
+        product: updatedProduct
+      });
+    } catch (error) {
+      console.error('Error al actualizar producto:', error);
+      res.status(500).json({ message: 'Error interno al actualizar el producto.' });
+    }
+  },
+
   updateOrderStatus: async (req, res) => {
     try {
       const { orderId } = req.params;

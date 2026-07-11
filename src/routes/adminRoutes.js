@@ -18,4 +18,6 @@ router.put('/products/:productId/toggle', adminController.toggleProduct);
 router.get('/orders', adminController.getOrders);
 router.put('/orders/:orderId/status', adminController.updateOrderStatus);
 
+router.put('/products/:productId', adminController.updateProduct);
+
 module.exports = router;

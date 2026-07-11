@@ -5,7 +5,7 @@ require('dotenv').config();
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: {
-        rejectUnauthorized: false // Requerido por Render para conexiones seguras SSL
+        rejectUnauthorized: false
     }
 });
 

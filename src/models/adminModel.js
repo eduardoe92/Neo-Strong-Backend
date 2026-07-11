@@ -8,7 +8,7 @@ const AdminModel = {
       FROM orders 
       WHERE status = 'finalizado';
     `;
-    
+
     const ordersCountQuery = `
       SELECT status, COUNT(*) as count 
       FROM orders 
@@ -58,7 +58,7 @@ const AdminModel = {
       JOIN users u ON o.user_id = u.id
     `;
     const params = [];
-    
+
     if (statusFilter) {
       query += ` WHERE o.status = $1`;
       params.push(statusFilter);
@@ -67,6 +67,27 @@ const AdminModel = {
     query += ` ORDER BY o.created_at DESC;`;
     const { rows } = await db.query(query, params);
     return rows;
+  },
+
+  updateProduct: async (productId, data) => {
+    const { name, price, category, brand, quantity, stock, image_url, description } = data;
+    const query = `
+      UPDATE products 
+      SET nombre = $1, 
+          precio = $2, 
+          categoria = $3, 
+          marca = $4, 
+          cantidad = $5, 
+          stock = $6, 
+          image_url = $7, 
+          descripcion = $8 
+      WHERE id = $9 
+      RETURNING *;
+    `;
+
+    const values = [name, price, category, brand, quantity, stock, image_url, description, productId];
+    const { rows } = await db.query(query, values);
+    return rows[0];
   },
 
   updateOrderStatus: async (orderId, newStatus) => {
