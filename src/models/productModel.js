@@ -19,23 +19,23 @@ const ProductModel = {
     create: async (productData) => {
         const { name, price, category, brand, stock, image_url, description } = productData;
         const queryText = `
-      INSERT INTO products (name, price, category, brand, stock, image_url, description)
-      VALUES ($1, $2, $3, $4, $5, $6, $7)
-      RETURNING *;
-    `;
+            INSERT INTO products (name, price, category, brand, stock, image_url, description, status)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, 'active')
+            RETURNING *;
+        `;
         const values = [name, price, category, brand, stock, image_url, description];
         const { rows } = await db.query(queryText, values);
         return rows[0];
     },
-
+    
     update: async (id, productData) => {
         const { name, price, category, brand, stock, image_url, description, status } = productData;
         const queryText = `
-      UPDATE products
-      SET name = $1, price = $2, category = $3, brand = $4, stock = $5, image_url = $6, description = $7, status = $8
-      WHERE id = $9
-      RETURNING *;
-    `;
+            UPDATE products
+            SET name = $1, price = $2, category = $3, brand = $4, stock = $5, image_url = $6, description = $7, status = $8
+            WHERE id = $9
+            RETURNING *;
+        `;
         const values = [name, price, category, brand, stock, image_url, description, status, id];
         const { rows } = await db.query(queryText, values);
         return rows[0];
