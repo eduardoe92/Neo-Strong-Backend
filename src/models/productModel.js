@@ -17,26 +17,26 @@ const ProductModel = {
     },
 
     create: async (productData) => {
-        const { name, price, category, brand, stock, image_url, description } = productData;
+        const { name, price, category, brand, stock, image_url, description, presentation } = productData;
         const queryText = `
-            INSERT INTO products (name, price, category, brand, stock, image_url, description, status)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, 'active')
+            INSERT INTO products (name, price, stock, image_url, description, category, brand, presentation, active)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, true)
             RETURNING *;
         `;
-        const values = [name, price, category, brand, stock, image_url, description];
+        const values = [name, price, stock, image_url, description, category, brand, presentation];
         const { rows } = await db.query(queryText, values);
         return rows[0];
     },
-    
+
     update: async (id, productData) => {
-        const { name, price, category, brand, stock, image_url, description, status } = productData;
+        const { name, price, stock, image_url, description, category, brand, presentation, active } = productData;
         const queryText = `
             UPDATE products
-            SET name = $1, price = $2, category = $3, brand = $4, stock = $5, image_url = $6, description = $7, status = $8
-            WHERE id = $9
+            SET name = $1, price = $2, stock = $3, image_url = $4, description = $5, category = $6, brand = $7, presentation = $8, active = $9
+            WHERE id = $10
             RETURNING *;
         `;
-        const values = [name, price, category, brand, stock, image_url, description, status, id];
+        const values = [name, price, stock, image_url, description, category, brand, presentation, active, id];
         const { rows } = await db.query(queryText, values);
         return rows[0];
     },
