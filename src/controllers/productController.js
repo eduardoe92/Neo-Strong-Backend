@@ -62,14 +62,15 @@ const productController = {
 
     updateProductStatus: async (req, res) => {
         const { id } = req.params;
-        const { status } = req.body;
+        const { active } = req.body;
 
         try {
             const existingProduct = await ProductModel.findById(id);
             if (!existingProduct) {
                 return res.status(404).json({ message: 'Producto no encontrado.' });
             }
-            const updatedData = { ...existingProduct, status };
+
+            const updatedData = { ...existingProduct, active };
             const updatedProduct = await ProductModel.update(id, updatedData);
             res.json({ message: 'Estado actualizado exitosamente.', product: updatedProduct });
         } catch (error) {
