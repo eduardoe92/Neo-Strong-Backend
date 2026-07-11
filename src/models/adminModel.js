@@ -90,6 +90,24 @@ const AdminModel = {
     return rows[0];
   },
 
+  createProduct: async (data) => {
+    const { name, price, category, brand, quantity, stock, image_url, description } = data;
+    const query = `
+      INSERT INTO products (nombre, precio, categoria, marca, cantidad, stock, image_url, descripcion, active)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, true)
+      RETURNING *;
+    `;
+    const values = [name, price, category, brand, quantity, stock, image_url, description];
+    const { rows } = await db.query(query, values);
+    return rows[0];
+  },
+
+  deleteProduct: async (productId) => {
+    const query = `DELETE FROM products WHERE id = $1 RETURNING *;`;
+    const { rows } = await db.query(query, [productId]);
+    return rows[0];
+  },
+
   updateOrderStatus: async (orderId, newStatus) => {
     const query = `
       UPDATE orders 

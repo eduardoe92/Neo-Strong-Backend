@@ -80,6 +80,30 @@ const adminController = {
     }
   },
 
+  createProduct: async (req, res) => {
+    try {
+      const newProduct = await AdminModel.createProduct(req.body);
+      res.status(201).json({ message: 'Producto creado con éxito.', product: newProduct });
+    } catch (error) {
+      console.error('Error al crear producto:', error);
+      res.status(500).json({ message: 'Error al crear el producto.' });
+    }
+  },
+
+  deleteProduct: async (req, res) => {
+    try {
+      const { productId } = req.params;
+      const deleted = await AdminModel.deleteProduct(productId);
+      if (!deleted) {
+        return res.status(404).json({ message: 'Producto no encontrado.' });
+      }
+      res.json({ message: 'Producto eliminado con éxito.' });
+    } catch (error) {
+      console.error('Error al eliminar producto:', error);
+      res.status(500).json({ message: 'Error al eliminar el producto.' });
+    }
+  },
+
   updateOrderStatus: async (req, res) => {
     try {
       const { orderId } = req.params;

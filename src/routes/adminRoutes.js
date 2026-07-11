@@ -14,6 +14,8 @@ router.get('/dashboard', adminController.getDashboard);
 
 router.get('/products', adminController.getProducts);
 router.put('/products/:productId/toggle', adminController.toggleProduct);
+router.post('/products', adminController.createProduct);
+router.delete('/products/:productId', adminController.deleteProduct);
 
 router.get('/orders', adminController.getOrders);
 router.put('/orders/:orderId/status', adminController.updateOrderStatus);
