@@ -2,13 +2,13 @@ const db = require('../config/db');
 
 const ProductModel = {
     findAll: async (includePaused = false) => {
-        const queryText = includePaused
-            ? 'SELECT * FROM products ORDER BY created_at DESC'
-            : "SELECT * FROM products WHERE status = 'active' ORDER BY created_at DESC";
+    const queryText = includePaused
+        ? 'SELECT * FROM products ORDER BY created_at DESC'
+        : 'SELECT * FROM products WHERE active = true ORDER BY created_at DESC';
 
-        const { rows } = await db.query(queryText);
-        return rows;
-    },
+    const { rows } = await db.query(queryText);
+    return rows;
+},
 
     findById: async (id) => {
         const queryText = 'SELECT * FROM products WHERE id = $1';
