@@ -59,11 +59,26 @@ const authController = {
             console.error('Error al obtener perfil:', error);
             res.status(500).json({ message: 'Error interno del servidor.' });
         }
+    },
+    updateProfile: async (req, res) => {
+        try {
+            const userId = req.user.id;
+            const { name, phone, birth_date, shipping_address } = req.body;
+            const updatedUser = await UserModel.update(userId, {
+                name, phone, birth_date, shipping_address
+            });
+
+            res.json({ message: 'Perfil actualizado con éxito.', user: updatedUser });
+        } catch (error) {
+            console.error('Error al actualizar perfil:', error);
+            res.status(500).json({ message: 'Error interno del servidor.' });
+        }
     }
 };
 
 module.exports = {
     register: authController.register,
     login: authController.login,
-    getProfile: authController.getProfile
+    getProfile: authController.getProfile,
+    updateProfile: authController.updateProfile
 };
