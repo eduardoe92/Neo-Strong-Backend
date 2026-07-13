@@ -8,7 +8,7 @@ const UserModel = {
     },
 
     findById: async (id) => {
-        const queryText = 'SELECT id, name, email, role FROM users WHERE id = $1';
+        const queryText = 'SELECT id, name, email, role, phone, birth_date, shipping_address FROM users WHERE id = $1';
         const { rows } = await db.query(queryText, [id]);
         return rows[0];
     },
@@ -28,12 +28,13 @@ const UserModel = {
     update: async (id, data) => {
         const { name, phone, birth_date, shipping_address } = data;
         const queryText = `
-        UPDATE users 
-        SET name = $1, phone = $2, birth_date = $3, shipping_address = $4 
-        WHERE id = $5 
-        RETURNING id, name, email, phone, birth_date, shipping_address, role;
-    `;
-        const { rows } = await db.query(queryText, [name, phone, birth_date, shipping_address, id]);
+            UPDATE users 
+            SET name = $1, phone = $2, birth_date = $3, shipping_address = $4 
+            WHERE id = $5 
+            RETURNING id, name, email, phone, birth_date, shipping_address, role;
+        `;
+        const values = [name, phone, birth_date, shipping_address, id];
+        const { rows } = await db.query(queryText, values);
         return rows[0];
     }
 };
